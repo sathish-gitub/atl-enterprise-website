@@ -142,12 +142,6 @@ export const siteData = {
     aboutMain: "/images/atl-about-banner.png",
     mapGraphic: "https://atlenterpriseltd.com/wp-content/uploads/2021/10/map-1.png",
     testimonial: {
-      commentAvatar:
-        "https://atlenterpriseltd.com/wp-content/uploads/2021/10/comment-1.jpg",
-      authorOne:
-        "https://atlenterpriseltd.com/wp-content/uploads/2021/10/author-1.jpg",
-      authorThree:
-        "https://atlenterpriseltd.com/wp-content/uploads/2021/10/author-3-70x70.jpg",
       tstTwo: "https://atlenterpriseltd.com/wp-content/uploads/2021/10/tst2.jpg",
       tstOne: "https://atlenterpriseltd.com/wp-content/uploads/2021/10/tst1.jpg",
     },
@@ -172,21 +166,34 @@ export const siteData = {
         "Same day and next day courier services across Banbury, Bicester, Brackley — with full UK and EU coverage.",
       ctaLabel: "Contact now",
       ctaHref: "/contact",
-      clientRatingValue: "4.5/5",
-      clientRatingLabel: "Client Rating",
+      clientRatingValue: "4.8/5",
+      clientRatingLabel: "Client Google Reviews",
       trustLine: "Trusted courier partner across the UK",
       trustTestimonials: [
         {
-          text: "ATL Enterprise consistently delivers our urgent consignments on time.",
-          author: "Lucy Davies, CEO, Pharma Company",
+          name: "Lawrence Kumbani",
+          initials: "LK",
+          text: "We consistently receive reliable and efficient daily courier service from ATL Enterprise. Their team is highly professional and dependable, always collecting and delivering on schedule. I would highly recommend their services.",
         },
         {
-          text: "Communication is excellent and every time-critical delivery is handled with care.",
-          author: "Operations Manager, Medical Supplier",
+          name: "DanB",
+          initials: "DB",
+          text: "Andrzej and his colleagues have been a trusted supplier of ours for a number of years now. He is a great communicator, extremely reliable, knowledgeable, and very helpful at every turn. I couldn't recommend Andrzej enough!",
         },
         {
-          text: "From local runs to long-distance routes, their service has been dependable every time.",
-          author: "Logistics Lead, Engineering Team",
+          name: "Carra Clarke",
+          initials: "CC",
+          text: "I live in Norfolk and used ATL to move a package across Banbury today. I'm really impressed with the attention I received from the person I spoke with. The customer service is absolutely excellent. I was even able to specify the time of collection and delivery. I would most definitely use this company again.",
+        },
+        {
+          name: "Edward Haddon",
+          initials: "EH",
+          text: "ATL are a hugely professional, proactive, and friendly organization. The team there are a real pleasure to do business with, and I can only recommend their services.",
+        },
+        {
+          name: "David Mclindon",
+          initials: "DM",
+          text: "Perfect on-time delivery from ATL. The collection from Banbury to my client's location was completed without any problems. The stock arrived in perfect condition, and I am sure we will be using them again for future deliveries. I would highly recommend them, and the pricing was just right.",
         },
       ],
     },

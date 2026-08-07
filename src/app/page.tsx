@@ -30,19 +30,53 @@ const specialistIcons = {
   "truck": Truck,
 } as const;
 
-function RatingStars() {
+const GOOGLE_REVIEWS_URL = "https://share.google/eD9zOBZO4CQ5gczIK";
+
+function RatingStars({ rating }: { rating: number }) {
+  const boundedRating = Math.max(0, Math.min(5, rating));
+  const fullStars = Math.floor(boundedRating);
+  const fractionalFill = boundedRating - fullStars;
+
   return (
-    <div className="mt-4 flex items-center gap-1 text-[#facc15] [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
-      {Array.from({ length: 4 }).map((_, index) => (
+    <div className="flex items-center gap-1 text-[#facc15] [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
+      {Array.from({ length: fullStars }).map((_, index) => (
         <Star key={`full-star-${index}`} className="h-4 w-4 fill-current" />
       ))}
-      <span className="relative inline-flex h-4 w-4 items-center justify-center">
-        <Star className="h-4 w-4 text-[#facc15]/60" />
-        <span className="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
-          <Star className="h-4 w-4 fill-current text-[#facc15]" />
+
+      {fractionalFill > 0 ? (
+        <span className="relative inline-flex h-4 w-4 items-center justify-center">
+          <Star className="h-4 w-4 text-[#facc15]/60" />
+          <span
+            className="absolute inset-y-0 left-0 overflow-hidden"
+            style={{ width: `${fractionalFill * 100}%` }}
+          >
+            <Star className="h-4 w-4 fill-current text-[#facc15]" />
+          </span>
         </span>
-      </span>
+      ) : null}
+
+      {Array.from({ length: Math.max(0, 5 - fullStars - (fractionalFill > 0 ? 1 : 0)) }).map(
+        (_, index) => <Star key={`empty-star-${index}`} className="h-4 w-4 text-[#facc15]/60" />,
+      )}
     </div>
+  );
+}
+
+function ClientRatingLink() {
+  const clientRating = Number.parseFloat(siteData.home.hero.clientRatingValue);
+
+  return (
+    <a
+      href={GOOGLE_REVIEWS_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group mt-4 inline-flex flex-col items-start transition-opacity duration-200 hover:opacity-90"
+    >
+      <RatingStars rating={Number.isNaN(clientRating) ? 0 : clientRating} />
+      <p className="mt-2 text-sm font-semibold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] group-hover:underline decoration-white/80 underline-offset-2">
+        {siteData.home.hero.clientRatingValue} {siteData.home.hero.clientRatingLabel}
+      </p>
+    </a>
   );
 }
 
@@ -96,21 +130,12 @@ export default function Home() {
                 <Globe className="h-5 w-5" />
               </span>
             </div>
-            <RatingStars />
-            {/* Placeholder rating: client should replace with validated review data. */}
-            <p className="mt-2 text-sm font-semibold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
-              {siteData.home.hero.clientRatingValue} {siteData.home.hero.clientRatingLabel}
-            </p>
+            <ClientRatingLink />
           </Reveal>
 
           <Reveal delay={0.4} className="absolute bottom-10 right-8 hidden text-white md:block">
             <HeroTrustCarousel
               items={siteData.home.hero.trustTestimonials}
-              avatars={[
-                siteData.assets.testimonial.commentAvatar,
-                siteData.assets.testimonial.authorOne,
-                siteData.assets.testimonial.authorThree,
-              ]}
               heading={siteData.home.hero.trustLine}
             />
           </Reveal>
@@ -125,21 +150,12 @@ export default function Home() {
                   <Globe className="h-5 w-5" />
                 </span>
               </div>
-              <RatingStars />
-              {/* Placeholder rating: client should replace with validated review data. */}
-              <p className="mt-2 text-sm font-semibold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
-                {siteData.home.hero.clientRatingValue} {siteData.home.hero.clientRatingLabel}
-              </p>
+              <ClientRatingLink />
             </Reveal>
 
             <Reveal delay={0.4} className="text-white">
               <HeroTrustCarousel
                 items={siteData.home.hero.trustTestimonials}
-                avatars={[
-                  siteData.assets.testimonial.commentAvatar,
-                  siteData.assets.testimonial.authorOne,
-                  siteData.assets.testimonial.authorThree,
-                ]}
                 heading={siteData.home.hero.trustLine}
               />
             </Reveal>
@@ -202,14 +218,14 @@ export default function Home() {
           <Reveal delay={0.08} className="order-1">
             <div className="mx-auto grid w-full max-w-2xl grid-cols-2 gap-3">
               <div className="relative min-h-[380px] overflow-hidden rounded-2xl md:min-h-[460px]">
-                <Image src="/images/ab1.jpg" alt="ATL operations" fill className="object-cover" />
+                <Image src="/images/ab1.png" alt="ATL operations" fill className="object-cover" />
               </div>
               <div className="grid gap-3">
                 <div className="relative min-h-[184px] overflow-hidden rounded-2xl md:min-h-[224px]">
-                  <Image src="/images/ab2.jpg" alt="ATL service team" fill className="object-cover" />
+                  <Image src="/images/ab2.png" alt="ATL service team" fill className="object-cover" />
                 </div>
                 <div className="relative min-h-[184px] overflow-hidden rounded-2xl md:min-h-[224px]">
-                  <Image src="/images/ab3.jpg" alt="ATL delivery fleet" fill className="object-cover" />
+                  <Image src="/images/ab3.png" alt="ATL delivery fleet" fill className="object-cover" />
                 </div>
               </div>
             </div>
