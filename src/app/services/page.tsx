@@ -27,7 +27,7 @@ export default function ServicesPage() {
         </ul>
         <Link
           href={siteData.services.ctaHref}
-          className="mt-10 inline-flex items-center rounded-full bg-[var(--atl-orange)] px-8 py-3 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-orange-300/40"
+          className="mt-10 inline-flex items-center rounded-full bg-[var(--atl-orange)] px-8 py-3 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-900/30"
         >
           {siteData.services.ctaLabel}
         </Link>

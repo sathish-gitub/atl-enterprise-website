@@ -46,7 +46,7 @@ export default function AboutPage() {
     <div>
       <PageHeader
         title={siteData.about.yearsHeading}
-        highlight="14 years"
+        highlight="15 years"
         eyebrow={siteData.about.yearsLabel}
       />
 

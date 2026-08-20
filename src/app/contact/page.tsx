@@ -68,7 +68,7 @@ export default function ContactPage() {
               {siteData.contact.howItWork.steps.map((step, index) => (
                 <Reveal key={step.title} delay={index * 0.12} className="h-full">
                   <article className="flex h-full flex-col items-center text-center">
-                    <div className="inline-flex h-[84px] w-[84px] items-center justify-center rounded-full border-2 border-[var(--atl-orange)] bg-white text-[var(--atl-orange)] shadow-sm shadow-orange-100/60">
+                    <div className="inline-flex h-[84px] w-[84px] items-center justify-center rounded-full border-2 border-[var(--atl-orange)] bg-white text-[var(--atl-orange)] shadow-sm shadow-blue-100/60">
                       <div className="text-[var(--atl-orange)]">
                         {index === 0 ? (
                           <Package className="h-9 w-9" />

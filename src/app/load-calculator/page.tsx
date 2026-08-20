@@ -300,7 +300,7 @@ export default function LoadCalculatorPage() {
                   <button
                     type="button"
                     onClick={handleAddFromInputs}
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--atl-orange)] px-6 py-2.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-orange-300/45"
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--atl-orange)] px-6 py-2.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-900/30"
                   >
                     <Plus className="h-4 w-4" />
                     Add
@@ -563,7 +563,7 @@ export default function LoadCalculatorPage() {
 
                     const fillColour =
                       colourMode === "single"
-                        ? "#f7941d"
+                        ? "#2d5fa9"
                         : MULTI_COLOUR_PALETTE[index % MULTI_COLOUR_PALETTE.length];
 
                     return (
