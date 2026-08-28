@@ -36,6 +36,8 @@ export function ContactForm() {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<Partial<FormValues>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const isValidEmail = useMemo(
     () =>
@@ -93,9 +95,10 @@ export function ContactForm() {
     return nextErrors;
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(false);
+    setSubmitError(null);
 
     const nextErrors = validate(values);
     setErrors(nextErrors);
@@ -104,9 +107,25 @@ export function ContactForm() {
       return;
     }
 
-    // TODO: Wire this submit handler to a real backend endpoint or a form service (e.g. API route, Formspree, EmailJS).
-    setSubmitted(true);
-    setValues(initialValues);
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setSubmitError(data.error ?? "Something went wrong. Please try again.");
+      } else {
+        setSubmitted(true);
+        setValues(initialValues);
+      }
+    } catch {
+      setSubmitError("Network error. Please check your connection and try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -343,15 +362,20 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center rounded-xl bg-[var(--atl-navy)] px-7 py-3.5 font-semibold text-white transition duration-300 hover:bg-[#132948]"
+        disabled={sending}
+        className="inline-flex w-full items-center justify-center rounded-xl bg-[var(--atl-navy)] px-7 py-3.5 font-semibold text-white transition duration-300 hover:bg-[#132948] disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        Request a Quote
+        {sending ? "Sending…" : "Request a Quote"}
       </button>
 
       {submitted ? (
         <p className="text-sm font-medium text-green-700">
-          Thank you. Your message has been captured successfully.
+          Thank you. Your enquiry has been sent successfully.
         </p>
+      ) : null}
+
+      {submitError ? (
+        <p className="text-sm font-medium text-red-600">{submitError}</p>
       ) : null}
     </form>
   );
