@@ -150,6 +150,7 @@ export const siteData = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
+    { label: "Blog", href: "/blog" },
     { label: "Load Calculator", href: "/load-calculator" },
     { label: "Contact", href: "/contact" },
   ] as NavItem[],
